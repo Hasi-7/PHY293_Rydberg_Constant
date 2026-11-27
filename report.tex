@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\todo}[1]{\emph{[ #1 ]}}
+\newcommand{\nm}{\ensuremath{\mathrm{nm}}}
+\newcommand{\divs}{\ensuremath{\mathrm{div}}}
+\newcommand{\invcm}{\ensuremath{\mathrm{cm}^{-1}}}
+\newcommand{\ev}{\ensuremath{\mathrm{eV}}}
+
+\title{Rydberg Constant and Emission Spectra of Gases}
+\author{\todo{Names and practical section}}
+\date{\todo{Experiment date}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\todo{In a few lines, state the method, hydrogen Rydberg result and uncertainty,
+unknown gas identification, and sodium doublet separation. Write after the analysis.}
+\end{abstract}
+
+\section{Introduction}
+\todo{State the four objectives from the handout. Explain the origin of discrete
+emission lines and summarize the Bohr model and its limits: a one-electron atom
+or ion, with fine structure and other small corrections outside the simple model.}
+For the visible Balmer transitions from upper level \(n\) to level 2,
+\begin{equation}
+  q_n=\frac14-\frac{1}{n^2}, \qquad
+  \frac{1}{\lambda_{\rm vac}}=R_{\rm H}q_n,\qquad
+  E_{\rm H}=hcR_{\rm H}.
+  \label{eq:balmer}
+\end{equation}
+Here \(R_{\rm H}\) is the hydrogen wavenumber constant and \(E_{\rm H}\)
+is its energy equivalent. Use the same length units for \(R_{\rm H}\) and \(hc\).
+
+\section{Experimental Setup and Procedure}
+\todo{Describe the discharge tubes and power supply, adjustable entrance slit,
+three prisms, eyepiece and crosshair, and vernier scale. Add a labeled setup
+figure if available. Explain what each part does.}
+
+\todo{Describe how your group focused and narrowed the slit to split the sodium
+doublet, centered the crosshair on each line, read the vernier, switched gases,
+and recorded repeats. Note any departures from the manual and identify the
+instrument.} The marked spectrometer constant supplied for the fit is
+\(\lambda_0=(286\pm2)\,\nm\).
+
+\section{Data}
+The observations transcribed below give the spectrometer reading \(y\) in scale
+divisions. The workbook records \(u_y=0.25\,\divs\) for each reading;
+the handout lists a vernier resolution of \(0.01\,\divs\) \cite{lab}.
+Use the group's assigned \(0.25\,\divs\) for the analysis and plot.
+\todo{Document the experimental reasons the group chose 0.25 divisions.
+Preserve the raw digits in the data record; round final derived values to
+match the uncertainty.}
+
+\begin{table}[htbp]
+\centering
+\caption{Helium and hydrogen calibration observations. The reference wavelengths
+are from Table 1 of the handout; their uncertainties are treated as negligible.
+The workbook assigns \(u_y=0.25\,\divs\) to each reading.}
+\label{tab:calibration}
+\begin{tabular}{lrr@{\hspace{2em}}lrr}
+\toprule
+Gas & \(\lambda_{\rm ref}\) (\nm) & \(y\) (\divs) &
+Gas & \(\lambda_{\rm ref}\) (\nm) & \(y\) (\divs)\\
+\midrule
+He & 447.1 & 12.95 & H & 410.2 & 18.00\\
+He & 471.3 & 11.87 & H & 434.0 & 15.55\\
+He & 492.2 & 11.50 & H & 486.1 & 12.17\\
+He & 501.6 & 11.30 & H & 656.3 & 7.63\\
+He & 587.6 & 8.85  &   &       &      \\
+He & 667.8 & 7.50  &   &       &      \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Two recorded readings for each sodium component, using the original
+eyepiece labels. Each entry has recorded \(u_y=0.25\,\divs\).}
+\label{tab:sodium}
+\begin{tabular}{lrr}
+\toprule
+Trial & Left \(y\) (\divs) & Right \(y\) (\divs)\\
+\midrule
+1 & 8.77 & 8.80\\
+2 & 8.75 & 8.83\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Analysis}
+\subsection{Hartmann calibration and fit quality}
+Following the procedure in \cite{lab}, fit scale readings against
+\(x=(\lambda_{\rm ref}-\lambda_0)^{-1}\) with the marked \(\lambda_0\) fixed:
+\begin{equation}
+  y=mx+b,\qquad
+  \lambda(y)=\lambda_0+\frac{m}{y-b}.
+  \label{eq:hartmann}
+\end{equation}
+The ten points have the same assigned uncertainty, so least squares gives them
+equal weight. With \(\lambda_0\) fixed, the fit gives
+\(m=(1858\pm47)\,\nm\,\divs\) and \(b=(2.53\pm0.25)\,\divs\).
+These conditional uncertainties use the assigned 0.25 divisions.
+
+Compare the residual standard deviation
+\(s_{y|x}=\sqrt{\sum_i r_i^2/(N-p)}\), where \(r_i=y_i-(mx_i+b)\),
+with the recorded reading uncertainty \cite{linear,error}. With independently
+assigned reading uncertainties, check
+\(\chi^2_\nu=\sum_i (r_i/u_{y,i})^2/(N-p)\);
+\(p=2\) for the specified fixed-\(\lambda_0\) fit.
+The fit gives \(\chi^2_\nu=4.76\) for eight degrees of freedom,
+\(R^2=0.9759\), and \(s_{y|x}=0.546\,\divs\). The residuals are larger than
+expected under the assigned uncertainty and the Hartmann model.
+The largest residual is \(-1.11\,\divs\) for the 447.1 nm He line.
+\todo{Interpret the residual pattern. Discuss possible line-centering
+effects or model limitations, retaining the assigned uncertainty.}
+
+\begin{figure}[htbp]
+  \centering
+  \IfFileExists{figures/calibration.png}
+    {\includegraphics[width=0.86\linewidth]{figures/calibration.png}}
+    {\fbox{\parbox{0.76\linewidth}{\centering
+      \vspace{0.8cm}Matplotlib calibration plot and residual panel\vspace{0.8cm}}}}
+  \caption{Hartmann calibration for the He and H lines in
+  Table~\ref{tab:calibration}, with residuals below the fit. Reference
+  wavelength uncertainties are negligible. Vertical error bars are the
+  assigned 0.25 scale divisions. The uncertainty in \(\lambda_0\)
+  is shared across the horizontal coordinates and is propagated by refitting,
+  rather than treating it as independent horizontal noise.}
+  \label{fig:calibration}
+\end{figure}
+
+\subsection{Wavelength uncertainty}
+Set \(d=y-b\). For a new reading independent of the calibration data and
+fixed \(\lambda_0\), first-order propagation gives
+\begin{equation}
+  u_\lambda^2=
+  \left(\frac{m}{d^2}\right)^2u_y^2+
+  \mathbf g^{\mathsf T}C_{mb}\mathbf g,\qquad
+  \mathbf g=\begin{pmatrix}1/d\\m/d^2\end{pmatrix}.
+  \label{eq:prop}
+\end{equation}
+Here \(C_{mb}\) is the slope--intercept covariance conditional on the central
+\(\lambda_0\). Treating the stated 2 nm as a standard uncertainty, refit at
+\(286\pm2\,\nm\) and propagate its effect on both fit parameters and the
+wavelength offset. With \(m'=dm/d\lambda_0\) and \(b'=db/d\lambda_0\) from the
+refits, add \(h^2u_{\lambda_0}^2\) to Eq.~\eqref{eq:prop}, where
+\(h=1+m'/d+mb'/d^2\). Two converted wavelengths share calibration covariance
+\(\mathbf g_i^{\mathsf T}C_{mb}\mathbf g_j+h_i h_j u_{\lambda_0}^2\)
+\cite{prop}.
+\todo{Identify the dominant terms and likely systematic effects: slit width,
+crosshair placement, faint or blended lines, and deviations from the Hartmann
+model. Explain how repeated sodium readings enter the uncertainty budget.}
+
+\subsection{Unknown discharge tube}
+\todo{Complete Table~\ref{tab:unknown} using the spreadsheet and
+Eq.~\eqref{eq:prop}. Compare several strong lines and the overall pattern to
+Fig.~3 and Appendix 2 of the manual or to NIST \cite{nist}. Show residuals
+for plausible candidates, including mismatches and unresolved or overlapping
+lines; use qualitative brightness and colour as supporting observations.
+Flag any wavelength outside the 410.2--667.8 nm calibration range.}
+
+\subsection{Hydrogen Rydberg constant}
+\todo{Assign \(n=3,4,5,6\) to the H lines in order from red to violet.
+Tabulate each calibrated wavelength and \(R_{{\rm H},n}=1/(\lambda_{{\rm
+vac},n}q_n)\), then give one combined result with uncertainty. State the
+combination method and how shared uncertainties were handled.}
+Because these H readings also enter the specified calibration, they
+are not an independent check of it. The independent-reading assumption in
+Eq.~\eqref{eq:prop} does not apply to these in-fit points. For the combined
+result, one option is to propagate the complete pipeline: perturb each raw
+calibration reading once per trial, draw one common \(\lambda_0\) per trial,
+refit, and use the same perturbed H readings for the wavelength conversion.
+\todo{Keep wavelength conventions consistent; if the references are in air,
+account for the air-to-vacuum conversion or justify neglecting it at your
+precision. Flag the \(n=6\) inverse estimate: its reading of 18.00 divisions
+is above the fitted reference endpoint of 17.49 divisions.}
+
+\subsection{Sodium doublet}
+Use the mean reading for each component and invert Eq.~\eqref{eq:hartmann}.
+After ordering the wavelengths, \(\lambda_{\rm short}<\lambda_{\rm long}\),
+compute
+\begin{equation}
+ \Delta\lambda=\lambda_{\rm long}-\lambda_{\rm short},\qquad
+ \Delta\tilde\nu=10^7
+ \left(\frac{1}{\lambda_{\rm short}}-\frac{1}{\lambda_{\rm long}}\right)
+ \ \invcm,\qquad \Delta E=hc\,\Delta\tilde\nu ,
+ \label{eq:doublet}
+\end{equation}
+where the reciprocals use numerical wavelengths in nm (vacuum for the energy
+conversion). \todo{Report all three separations with uncertainties, carrying
+the common calibration covariance through the difference. Discuss whether
+the worksheet's direct uncertainty reflects the repeatability of the pair or
+a common reading offset. For the mean of two independent readings, divide
+the independent uncertainty by \(\sqrt{2}\). Compare with 588.9950 and
+589.5924 nm from the
+handout (0.5974 nm apart). Relate visual separation to resolving capability
+and compare with the accuracy of the measured separation.}
+
+\section{Discussion and Conclusion}
+\todo{Summarize the calibration, unknown gas, \(R_{\rm H}\), \(E_{\rm H}\),
+and sodium results. Compare \(E_{\rm H}\) with the handout value
+(13.605693 eV) and with atomic hydrogen's ionization energy; explain the
+ground-state-to-continuum limit and distinguish \(R_{\rm H}\) from the
+infinite-nuclear-mass constant. Give signed or percent deviations and
+compare discrepancies with uncertainties. Distinguish precision (uncertainty)
+from accuracy (deviation from a reference). Discuss calibration limitations,
+the dominant systematic or random effects, and realistic improvements.}
+
+\appendix
+\section{Unknown gas data and worked calculations}
+\begin{table}[htbp]
+\centering
+\caption{Recorded lines for unknown tube N.11. All readings have recorded
+\(u_y=0.25\,\divs\). Fill the last column with the converted wavelengths
+and propagated uncertainties.}
+\label{tab:unknown}
+\begin{tabular}{rlr}
+\toprule
+\(y\) (\divs) & Observed colour & \(\lambda\pm u_\lambda\) (\nm)\\
+\midrule
+7.70  & Red & \\
+7.83  & Red & \\
+7.90  & Red & \\
+7.96  & Reddish orange & \\
+8.26  & Pumpkin orange & \\
+8.31  & Pumpkin orange & \\
+8.39  & Orange & \\
+8.42  & Orange & \\
+8.69  & Dark yellow & \\
+8.82  & Yellow (dim) & \\
+8.84  & Yellow & \\
+10.00 & Green & \\
+10.73 & Sky blue & \\
+11.72 & Dark blue & \\
+12.94 & Violet & \\
+12.95 & Violet & \\
+12.96 & Violet & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\todo{Include one worked wavelength conversion with its uncertainty, one
+Balmer example, and one sodium difference calculation. Reference the
+Matplotlib script and spreadsheet cells for reproducibility.}
+
+\begin{thebibliography}{9}
+\bibitem{lab} University of Toronto, \emph{Rydberg constant and emission
+spectra of gases}, PHY293 laboratory handout, rev.\ October 2017.
+\bibitem{linear} PHY293 course resources, \emph{Brief Notes on Linear Fits}
+and \emph{Uncertainties in linear fit}.
+\bibitem{error} University of Toronto, \emph{Notes on Error Analysis},
+distributed as \emph{Error Analysis for 2nd Year Experimental Physics}.
+\bibitem{prop} PHY293 course resources, \emph{Uncertainty Propagation
+Formulae}.
+\bibitem{nist} NIST, \emph{Atomic Spectra Database},
+\url{https://physics.nist.gov/PhysRefData/ASD/lines_form.html}.
+\end{thebibliography}
+\end{document}

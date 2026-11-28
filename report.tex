@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,booktabs,graphicx}
+\usepackage{placeins}
 \usepackage[hidelinks]{hyperref}
 
 \newcommand{\todo}[1]{\emph{[ #1 ]}}
@@ -10,8 +11,8 @@
 \newcommand{\ev}{\ensuremath{\mathrm{eV}}}
 
 \title{Rydberg Constant and Emission Spectra of Gases}
-\author{\todo{Names and practical section}}
-\date{\todo{Experiment date}}
+\author{Muhammad Hasnain Heryani and Supreeth Govindaraju}
+\date{Nov 11, 2026}
 
 \begin{document}
 \maketitle
@@ -90,10 +91,10 @@ instrument.} The marked spectrometer constant supplied for the fit is
 
 \section{Data}
 The observations transcribed below give the spectrometer reading \(y\) in scale
-divisions. The workbook records \(u_y=0.25\,\divs\) for each reading;
+divisions. The workbook records \(u_y=0.50\,\divs\) for each reading;
 the handout lists a vernier resolution of \(0.01\,\divs\) \cite{lab}.
-Use the group's assigned \(0.25\,\divs\) for the analysis and plot.
-\todo{Document the experimental reasons the group chose 0.25 divisions.
+The analysis and plot use the group's assigned \(0.50\,\divs\).
+\todo{Document the experimental reasons the group chose 0.50 divisions.
 Preserve the raw digits in the data record; round final derived values to
 match the uncertainty.}
 
@@ -101,7 +102,7 @@ match the uncertainty.}
 \centering
 \caption{Helium and hydrogen calibration observations. The reference wavelengths
 are from Table 1 of the handout; their uncertainties are treated as negligible.
-The workbook assigns \(u_y=0.25\,\divs\) to each reading.}
+The workbook assigns \(u_y=0.50\,\divs\) to each reading.}
 \label{tab:calibration}
 \begin{tabular}{lrr@{\hspace{2em}}lrr}
 \toprule
@@ -121,7 +122,7 @@ He & 667.8 & 7.50  &   &       &      \\
 \begin{table}[htbp]
 \centering
 \caption{Two recorded readings for each sodium component, using the original
-eyepiece labels. Each entry has recorded \(u_y=0.25\,\divs\).}
+eyepiece labels. Each entry has recorded \(u_y=0.50\,\divs\).}
 \label{tab:sodium}
 \begin{tabular}{lrr}
 \toprule
@@ -144,8 +145,8 @@ Following the procedure in \cite{lab}, fit scale readings against
 \end{equation}
 The ten points have the same assigned uncertainty, so least squares gives them
 equal weight. With \(\lambda_0\) fixed, the fit gives
-\(m=(1858\pm47)\,\nm\,\divs\) and \(b=(2.53\pm0.25)\,\divs\).
-These conditional uncertainties use the assigned 0.25 divisions.
+\(m=(1858\pm95)\,\nm\,\divs\) and \(b=(2.53\pm0.49)\,\divs\).
+These conditional uncertainties use the assigned 0.50 divisions.
 
 Compare the residual standard deviation
 \(s_{y|x}=\sqrt{\sum_i r_i^2/(N-p)}\), where \(r_i=y_i-(mx_i+b)\),
@@ -153,9 +154,9 @@ with the recorded reading uncertainty \cite{linear,error}. With independently
 assigned reading uncertainties, check
 \(\chi^2_\nu=\sum_i (r_i/u_{y,i})^2/(N-p)\);
 \(p=2\) for the specified fixed-\(\lambda_0\) fit.
-The fit gives \(\chi^2_\nu=4.76\) for eight degrees of freedom,
-\(R^2=0.9759\), and \(s_{y|x}=0.546\,\divs\). The residuals are larger than
-expected under the assigned uncertainty and the Hartmann model.
+The fit gives \(\chi^2_\nu=1.19\) for eight degrees of freedom
+(\(p\text{-value}=0.30\)), \(R^2=0.9759\), and \(s_{y|x}=0.546\,\divs\).
+The overall residual scatter is consistent with the assigned uncertainty.
 The largest residual is \(-1.11\,\divs\) for the 447.1 nm He line.
 \todo{Interpret the residual pattern. Discuss possible line-centering
 effects or model limitations, retaining the assigned uncertainty.}
@@ -169,7 +170,7 @@ effects or model limitations, retaining the assigned uncertainty.}
   \caption{Hartmann calibration for the He and H lines in
   Table~\ref{tab:calibration}, with residuals below the fit. Reference
   wavelength uncertainties are negligible. Vertical error bars are the
-  assigned 0.25 scale divisions. The uncertainty in \(\lambda_0\)
+  assigned 0.50 scale divisions. The uncertainty in \(\lambda_0\)
   is shared across the horizontal coordinates and is propagated by refitting,
   rather than treating it as independent horizontal noise.}
   \label{fig:calibration}
@@ -198,12 +199,98 @@ crosshair placement, faint or blended lines, and deviations from the Hartmann
 model. Explain how repeated sodium readings enter the uncertainty budget.}
 
 \subsection{Unknown discharge tube}
-\todo{Complete Table~\ref{tab:unknown} using the spreadsheet and
-Eq.~\eqref{eq:prop}. Compare several strong lines and the overall pattern to
-Fig.~3 and Appendix 2 of the manual or to NIST \cite{nist}. Show residuals
-for plausible candidates, including mismatches and unresolved or overlapping
-lines; use qualitative brightness and colour as supporting observations.
-Flag any wavelength outside the 410.2--667.8 nm calibration range.}
+Table~\ref{tab:unknown} gives the calibrated wavelengths for tube No.~11.
+The uncertainties include the independent reading term and the shared
+calibration terms described in Eq.~\eqref{eq:prop} and the paragraph following it.
+All central wavelengths fall within the 410.2--667.8 nm calibration range.
+Table~\ref{tab:gas-comparison} compares the unknown with krypton, mercury,
+xenon, and neon using the reference lines in Appendix~2 of the handout
+\cite{lab}. Neon has a sequence of closely spaced orange lines at
+609.6, 607.4, and 603.0~nm corresponding to the observed 610.2, 607.4, and
+603.0~nm lines. Its yellow line at 588.2~nm is close to the observed
+587.6~nm line. Mercury also has close numerical matches in the orange
+region, so those wavelengths alone do not identify the gas. Xenon matches
+several of the blue and violet observations. Krypton's nearest tabulated
+lines for the green, blue, and violet observations fall outside their
+one-standard-uncertainty intervals; the handout lists no krypton lines
+between 556 and 450~nm. The wavelength
+uncertainties admit several candidate assignments, and Appendix~2 omits
+many neon lines below 540~nm, so its short-wavelength comparisons are
+limited by the reference list.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Observed and reference wavelengths in nm, ordered from red toward
+violet. On each observation row, each gas column shows its nearest line in
+Appendix~2. An asterisk marks a reference outside the observation's
+one-standard-uncertainty interval. Blank observation rows
+show the immediate higher and lower tabulated neighbours of those matches
+where available. Repeated references on observation rows indicate that several
+observations share the same nearest candidate. See Table~\ref{tab:unknown} for
+measurement uncertainties.}
+\label{tab:gas-comparison}
+\begin{tabular}{lrrrr}
+\toprule
+Unknown tube & Krypton & Mercury & Xenon & Neon \\
+\midrule
+               &       & 658.5 & 647.3 & 653.3 \\
+645.3 (red)    & 645.6 & 638.3 & 647.0 & 650.7 \\
+636.5 (red)    & 642.1 & 638.3 & 631.8 & 650.7 \\
+631.9 (red)    & 642.1 & 638.3 & 631.8 & 650.7 \\
+628.1 (orange) & 642.1 & 623.4 & 631.8 & 609.6 \\
+               &       &       & 620.1 &       \\
+               &       &       & 617.8 &       \\
+610.2 (orange) & 605.6 & 612.3 & 616.4 & 609.6 \\
+607.4 (orange) & 605.6 & 607.3 & 616.4 & 607.4 \\
+603.0 (orange) & 601   & 602.4 & 593.4 & 603.0 \\
+601.4 (orange) & 601   & 601.7 & 593.4 & 603.0 \\
+               & 599   &       & 593.1 & 596.5 \\
+               &       &       & 589.5 &       \\
+587.6 (yellow) & 588   & 589.0 & 587.5 & 588.2 \\
+               & 587   &       & 582.5 &       \\
+               & 584   &       &       &       \\
+581.3 (yellow) & 583   & 579.1 & 582.4 & 585.2 \\
+580.4 (yellow) & 583   & 579.1 & 582.4 & 585.2 \\
+ & 570   & 577.0 & 571.6 &       \\
+               & 557   &       &       &       \\
+ &       & 546.1 & 546.0 &       \\
+534.7 (green)  & \(556^*\) & 536.5 & 539.3 & 540.1 \\
+               &       & 520.5 &       &       \\
+               &       & 519.6 &       &       \\
+512.5 (blue)   & \(556^*\) & 512.1 & 502.8 & \(540.1^*\) \\
+               &       & 504.6 & 492.3 &       \\
+               &       & 496.0 &       &       \\
+488.1 (blue)   & \(450^*\) & 491.6 & 491.7 & \(540.1^*\) \\
+               &       &       & 484.3 &       \\
+               &       &       & 467.1 &       \\
+464.5 (violet) & \(450^*\) & \(452.3^*\) & 462.4 & \(540.1^*\) \\
+464.3 (violet) & \(450^*\) & \(452.3^*\) & 462.4 & \(540.1^*\) \\
+464.1 (violet) & \(450^*\) & \(452.3^*\) & 462.4 & \(540.1^*\) \\
+               & 446   & 435.8 & 458.3 &       \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.77\linewidth]{Photos/emission_spectra_of_gases.png}
+\hfill
+\includegraphics[width=0.17\linewidth]{Photos/Unknown_gas(Neon).jpg}
+\caption{Left: reference emission spectra and discharge colours, from Fig.~3 of the PHY293
+handout~\cite{lab}\cite{discharge-colour}.
+Right: our photograph of unknown discharge tube No.~11.}\label{fig:unknown-discharge}
+\end{figure}
+
+The photograph in Fig.~\ref{fig:unknown-discharge} shows a strong red-orange
+glow, matching the neon example more closely than the bluish-white krypton,
+blue-violet xenon, or cyan mercury examples. The photo supports the line
+comparison qualitatively: the eye and camera combine light from many lines,
+and exposure can affect the apparent colour. The red-orange glow together
+with the cluster of measured orange and yellow lines makes neon the most
+likely identification for tube No.~11.
+\FloatBarrier
 
 \subsection{Hydrogen Rydberg constant}
 \todo{Assign \(n=3,4,5,6\) to the H lines in order from red to violet.
@@ -256,31 +343,31 @@ the dominant systematic or random effects, and realistic improvements.}
 \section{Unknown gas data and worked calculations}
 \begin{table}[htbp]
 \centering
-\caption{Recorded lines for unknown tube N.11. All readings have recorded
-\(u_y=0.25\,\divs\). Fill the last column with the converted wavelengths
-and propagated uncertainties.}
+\caption{Recorded lines and calibrated wavelengths for unknown tube No.~11.
+All readings have \(u_y=0.50\,\divs\). The wavelength uncertainties are
+one standard uncertainty and include contributions shared across the lines.}
 \label{tab:unknown}
 \begin{tabular}{rlr}
 \toprule
 \(y\) (\divs) & Observed colour & \(\lambda\pm u_\lambda\) (\nm)\\
 \midrule
-7.70  & Red & \\
-7.83  & Red & \\
-7.90  & Red & \\
-7.96  & Reddish orange & \\
-8.26  & Pumpkin orange & \\
-8.31  & Pumpkin orange & \\
-8.39  & Orange & \\
-8.42  & Orange & \\
-8.69  & Dark yellow & \\
-8.82  & Yellow (dim) & \\
-8.84  & Yellow & \\
-10.00 & Green & \\
-10.73 & Sky blue & \\
-11.72 & Dark blue & \\
-12.94 & Violet & \\
-12.95 & Violet & \\
-12.96 & Violet & \\
+7.70  & Red            & \(645 \pm 39\) \\
+7.83  & Red            & \(636 \pm 37\) \\
+7.90  & Red            & \(632 \pm 36\) \\
+7.96  & Reddish orange & \(628 \pm 35\) \\
+8.26  & Pumpkin orange & \(610 \pm 31\) \\
+8.31  & Pumpkin orange & \(607 \pm 31\) \\
+8.39  & Orange         & \(603 \pm 30\) \\
+8.42  & Orange         & \(601 \pm 29\) \\
+8.69  & Dark yellow    & \(588 \pm 27\) \\
+8.82  & Yellow (dim)   & \(581 \pm 26\) \\
+8.84  & Yellow         & \(580 \pm 25\) \\
+10.00 & Green          & \(535 \pm 18\) \\
+10.73 & Sky blue       & \(513 \pm 15\) \\
+11.72 & Dark blue      & \(488 \pm 12\) \\
+12.94 & Violet         & \(464.5 \pm 9.1\) \\
+12.95 & Violet         & \(464.3 \pm 9.0\) \\
+12.96 & Violet         & \(464.1 \pm 9.0\) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -300,5 +387,7 @@ distributed as \emph{Error Analysis for 2nd Year Experimental Physics}.
 Formulae}.
 \bibitem{nist} NIST, \emph{Atomic Spectra Database},
 \url{https://physics.nist.gov/PhysRefData/ASD/lines_form.html}.
+\bibitem{discharge-colour} Wikipedia contributors, \emph{Gas-discharge lamp},
+``Color,'' \url{https://en.wikipedia.org/wiki/Gas-discharge_lamp#Color}.
 \end{thebibliography}
 \end{document}

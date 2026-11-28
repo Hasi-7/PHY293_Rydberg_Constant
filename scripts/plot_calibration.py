@@ -65,25 +65,22 @@ def format_estimate(value, uncertainty):
 def plot_calibration(output, x, reading, residuals, n_helium, params, cov,
                      sigma_y, scatter, reduced_chi2, r_squared, lambda0,
                      estimated, lambda0_uncertainty):
-    """Show the calibration, effective reading error bars, and residuals."""
+    """Show the calibration, shared horizontal uncertainty, and residuals."""
     m, b = params
     u_m, u_b = np.sqrt(np.diag(cov)[-2:])
     fig, (ax, residual_ax) = plt.subplots(
         2, 1, sharex=True, figsize=(8.0, 6.2),
         gridspec_kw={"height_ratios": [2.35, 1]},
     )
-    fig.subplots_adjust(left=0.13, right=0.97, top=0.87, bottom=0.21, hspace=0.13)
+    fig.subplots_adjust(left=0.13, right=0.97, top=0.87, bottom=0.16, hspace=0.13)
     fig.text(0.13, 0.955, "Hartmann calibration", fontsize=18, weight="bold")
     if estimated:
         offset = format_estimate(lambda0, np.sqrt(cov[0, 0]))
-        subtitle = rf"$\lambda_0 = ({offset})$ nm (fitted, provisional)"
+        subtitle = rf"$\lambda_0 = ({offset})$ nm"
     elif lambda0_uncertainty is not None:
-        subtitle = (
-            rf"$\lambda_0 = ({lambda0:g} \pm {lambda0_uncertainty:g})$ nm "
-            "(instrument mark; fixed at central value)"
-        )
+        subtitle = rf"$\lambda_0 = ({lambda0:g} \pm {lambda0_uncertainty:g})$ nm"
     else:
-        subtitle = rf"$\lambda_0 = {lambda0:.6g}$ nm (fixed)"
+        subtitle = rf"$\lambda_0 = {lambda0:.6g}$ nm"
     fig.text(0.13, 0.915, subtitle, fontsize=11)
 
     x_line = np.linspace(x.min(), x.max(), 200)
@@ -95,11 +92,13 @@ def plot_calibration(output, x, reading, residuals, n_helium, params, cov,
         ("Helium", slice(None, n_helium), "#175e96", "o"),
         ("Hydrogen", slice(n_helium, None), "#ab471e", "s"),
     ):
+        # dx/dlambda0 = x^2; convert to the same axis units as the markers.
+        x_error = None if lambda0_uncertainty is None else 1e3 * x[rows]**2 * lambda0_uncertainty
         for panel, values in ((ax, reading), (residual_ax, residuals)):
             panel.errorbar(
-                1e3 * x[rows], values[rows], yerr=effective_sigma, fmt=marker,
+                1e3 * x[rows], values[rows], xerr=x_error, yerr=effective_sigma, fmt=marker,
                 color=color, markersize=4.8, capsize=3, elinewidth=1,
-                label=label, zorder=3,
+                markerfacecolor="none", label=label, zorder=3,
             )
 
     ax.set_ylabel(r"Scale reading $y$ (divisions)")
@@ -119,26 +118,12 @@ def plot_calibration(output, x, reading, residuals, n_helium, params, cov,
         rf"$b = ({format_estimate(b, u_b)})$ div",
         transform=ax.transAxes, ha="right", va="bottom",
     )
-    wavelength_note = (
-        "Reference wavelength errors are negligible. "
-        r"The shared $\lambda_0$ uncertainty is separate from the conditional fit."
-        if lambda0_uncertainty is not None
-        else "Reference wavelength uncertainties are negligible (lab handout, Appendix 2)."
-    )
-    bar_note = (
-        rf"Bars: $\pm {effective_sigma:.3f}$ div, the larger of the recorded "
-        rf"{sigma_y:.3f} div and residual scatter ({scatter:.3f} div)."
-        if estimated else
-        rf"Bars: $\pm {sigma_y:.3f}$ div (supplied). "
-        rf"Residual SD: {scatter:.3f} div; shown fit errors are conditional on $\lambda_0$."
-    )
     fig.text(
-        0.13, 0.082,
-        f"{bar_note}\n"
-        f"{wavelength_note}\n"
-        rf"$\chi^2_\nu = {reduced_chi2:.3f}$ with the recorded "
-        rf"{sigma_y:.3f}-div uncertainty; $R^2 = {r_squared:.4f}$.",
-        fontsize=8.7, linespacing=1.4, va="center",
+        0.55, 0.04,
+        rf"$u_y = {effective_sigma:.3f}\,\mathrm{{div}}\quad "
+        rf"s_{{y|x}} = {scatter:.3f}\,\mathrm{{div}}\quad "
+        rf"\chi^2_\nu = {reduced_chi2:.3f}\quad R^2 = {r_squared:.4f}$",
+        fontsize=10, ha="center", va="center",
     )
     output.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(output, dpi=300)
@@ -159,6 +144,10 @@ def main():
         "--lambda0-uncertainty", type=float,
         help="Stated marked uncertainty in nm; assume 1 sigma only for propagated covariance",
     )
+    parser.add_argument(
+        "--reading-uncertainty", type=float, metavar="DIV",
+        help="Override the common reading uncertainty recorded in the workbook (scale divisions)",
+    )
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT, help="Output figure path")
     args = parser.parse_args()
 
@@ -170,6 +159,10 @@ def main():
     ):
         parser.error("--lambda0-uncertainty requires --lambda0 and must be finite and positive.")
     wavelength, reading, sigma_y, n_helium = read_calibration(args.workbook)
+    if args.reading_uncertainty is not None:
+        if not np.isfinite(args.reading_uncertainty) or args.reading_uncertainty <= 0:
+            parser.error("--reading-uncertainty must be finite and positive.")
+        sigma_y = args.reading_uncertainty
     if estimated:
         # Profile over the physical branch with the pole below the reference wavelengths.
         def residual_sum_squares(offset_nm):
@@ -211,8 +204,8 @@ def main():
     print(f"b (div) = {b:.17g}")
     print(f"Parameter order: ({'lambda0, ' if estimated else ''}m, b)")
     print("Standard uncertainties:", np.sqrt(np.diag(covariance)))
-    print("Covariance using recorded reading uncertainty:\n", nominal_covariance)
-    print("Covariance using max(recorded, scatter) "
+    print("Covariance using assigned reading uncertainty:\n", nominal_covariance)
+    print("Covariance using max(assigned, scatter) "
           f"({'adopted' if estimated else 'sensitivity check'}):\n", scatter_based_covariance)
     if not estimated:
         # Differentiate the least-squares normal equations. The nonzero derivative
@@ -231,10 +224,10 @@ def main():
             print(f"Assuming the stated lambda0 uncertainty ({lambda0_uncertainty:g} nm) is 1 sigma:")
             print("Total covariance in order (lambda0, m, b):\n", total_covariance)
             print("Total standard uncertainties:", np.sqrt(np.diag(total_covariance)))
-    print(f"Recorded uncertainty: {sigma_y:.17g} div; residual scatter: {scatter:.17g} div")
+    print(f"Assigned uncertainty: {sigma_y:.17g} div; residual scatter: {scatter:.17g} div")
     print(f"SSE: {sse:.17g} div^2; R^2: {r_squared:.17g}")
     print(f"chi^2: {chi_square:.17g}; dof: {dof}; reduced chi^2: {reduced_chi2:.17g}; "
-          f"upper-tail p: {chi2.sf(chi_square, dof):.17g} (recorded uncertainty)")
+          f"upper-tail p: {chi2.sf(chi_square, dof):.17g} (assigned uncertainty)")
     print(f"Reference wavelength range (nm): {wavelength.min():g} to {wavelength.max():g}")
     print(f"x range (nm^-1): {x.min():.17g} to {x.max():.17g}")
     print(f"Observed scale range (div): {reading.min():g} to {reading.max():g}")

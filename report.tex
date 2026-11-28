@@ -22,6 +22,48 @@ unknown gas identification, and sodium doublet separation. Write after the analy
 \end{abstract}
 
 \section{Introduction}
+The overall goal of this lab is to study the emission lines of various gases in discharge tubes in conjunction
+with both the empirical Rydberg formula and Bohr's atomic model.
+
+It has been known around the turn of the 20th century that gases excited in discharge tubes emit discrete
+frequencies of light which can be seen trhough a spectrometer.
+Johannes Rydberg observed that the wavelengths followed the following dependance for hydrogen:
+
+\begin{equation}
+    \frac{1}{\lambda} = R_H \left( \frac{1}{m^2} - \frac{1}{n^2} \right)
+    \label{eq:rydberg}
+\end{equation}
+
+Where $m$ and $n$ are integers. The Balmer series corresponds to those wavelengths visible to the eye where $n=2$.
+
+These empirical formulae and the reasoning behind why  $m$ and $n$ were integers where given theoretical justification by 
+Niels Bohr's atomic model which confined the electron of hydrogen-like atoms (with atomic number $Z$) to discrete energy levels $E_n = -\frac{Z}{n^2}R_{EH}$.
+Crucially, transitions between an excited state ($m$) to a less energetic state ($n$) are accompanied with the emission of a photon, that is, light
+of a discrete wavelength: ($\lambda$):
+
+\begin{equation}
+  E_{photon} = E_m - E_n \implies \frac{hc}{\lambda} = R_{EH}Z\left( \frac{1}{m^2} - \frac{1}{n^2} \right)
+  \label{eq:Bohr}
+\end{equation}
+
+Not only does this introduce quantum physics as explanation for the discrete emission spectra but it can also be rearranged to recover
+the Rydberg formula and the Balmer series by taking $Z=1$ for Hydrogen, rearranging the constants and equating $R_{EH} = \frac{R_H}{hc}$.
+
+\subsection{Objectives}
+Using this theory this report aims to accomplish the four following:
+\begin{itemize}
+  \item Calibrate a spectrometer using the Hartman dispersion relation:
+  \begin{equation}
+    y = m\frac{1}{\lambda - \lambda_0} + b
+    \label{eq:hartman}
+  \end{equation}
+  \item Identify an unknown gas from it's spectrum and our calibration
+  \item Experimentally calculate $R_H$ and $R_{EH}$ using the spectrum of Hydrogen and explain their significance
+  \item Evaluate our calibration using literature values for the yellow sodium doubley 
+
+\end{itemize}
+
+
 \todo{State the four objectives from the handout. Explain the origin of discrete
 emission lines and summarize the Bohr model and its limits: a one-electron atom
 or ion, with fine structure and other small corrections outside the simple model.}

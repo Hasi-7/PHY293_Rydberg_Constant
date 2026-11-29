@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,booktabs,graphicx}
+\usepackage{parskip}
 \usepackage{placeins}
 \usepackage[hidelinks]{hyperref}
 
@@ -19,7 +20,7 @@
 
 \begin{abstract}
 \todo{In a few lines, state the method, hydrogen Rydberg result and uncertainty,
-unknown gas identification, and sodium doublet separation. Write after the analysis.}
+unknown gas identification, and sodium doublet separation.}
 \end{abstract}
 
 \section{Introduction}
@@ -64,10 +65,6 @@ Using this theory this report aims to accomplish the four following:
 
 \end{itemize}
 
-
-\todo{State the four objectives from the handout. Explain the origin of discrete
-emission lines and summarize the Bohr model and its limits: a one-electron atom
-or ion, with fine structure and other small corrections outside the simple model.}
 For the visible Balmer transitions from upper level \(n\) to level 2,
 \begin{equation}
   q_n=\frac14-\frac{1}{n^2}, \qquad
@@ -79,30 +76,12 @@ Here \(R_{\rm H}\) is the hydrogen wavenumber constant and \(E_{\rm H}\)
 is its energy equivalent. Use the same length units for \(R_{\rm H}\) and \(hc\).
 
 \section{Experimental Setup and Procedure}
-\todo{Describe the discharge tubes and power supply, adjustable entrance slit,
-three prisms, eyepiece and crosshair, and vernier scale. Add a labeled setup
-figure if available. Explain what each part does.}
-
-\todo{Describe how your group focused and narrowed the slit to split the sodium
-doublet, centered the crosshair on each line, read the vernier, switched gases,
-and recorded repeats. Note any departures from the manual and identify the
-instrument.} The marked spectrometer constant supplied for the fit is
-\(\lambda_0=(286\pm2)\,\nm\).
 
 \section{Data}
-The observations transcribed below give the spectrometer reading \(y\) in scale
-divisions. The workbook records \(u_y=0.50\,\divs\) for each reading;
-the handout lists a vernier resolution of \(0.01\,\divs\) \cite{lab}.
-The analysis and plot use the group's assigned \(0.50\,\divs\).
-\todo{Document the experimental reasons the group chose 0.50 divisions.
-Preserve the raw digits in the data record; round final derived values to
-match the uncertainty.}
 
 \begin{table}[htbp]
 \centering
-\caption{Helium and hydrogen calibration observations. The reference wavelengths
-are from Table 1 of the handout; their uncertainties are treated as negligible.
-The workbook assigns \(u_y=0.50\,\divs\) to each reading.}
+\caption{Helium and hydrogen calibration observations. The uncertainty of each measurement is \(u_y=0.50\,\divs\)}
 \label{tab:calibration}
 \begin{tabular}{lrr@{\hspace{2em}}lrr}
 \toprule
@@ -121,8 +100,7 @@ He & 667.8 & 7.50  &   &       &      \\
 
 \begin{table}[htbp]
 \centering
-\caption{Two recorded readings for each sodium component, using the original
-eyepiece labels. Each entry has recorded \(u_y=0.50\,\divs\).}
+\caption{Two trials for both lines of the sodium yellow doublet. The uncertainty of each measurement is \(u_y=0.50\,\divs\).}
 \label{tab:sodium}
 \begin{tabular}{lrr}
 \toprule
@@ -136,30 +114,13 @@ Trial & Left \(y\) (\divs) & Right \(y\) (\divs)\\
 
 \section{Analysis}
 \subsection{Hartmann calibration and fit quality}
-Following the procedure in \cite{lab}, fit scale readings against
-\(x=(\lambda_{\rm ref}-\lambda_0)^{-1}\) with the marked \(\lambda_0\) fixed:
-\begin{equation}
-  y=mx+b,\qquad
-  \lambda(y)=\lambda_0+\frac{m}{y-b}.
-  \label{eq:hartmann}
-\end{equation}
-The ten points have the same assigned uncertainty, so least squares gives them
-equal weight. With \(\lambda_0\) fixed, the fit gives
-\(m=(1858\pm95)\,\nm\,\divs\) and \(b=(2.53\pm0.49)\,\divs\).
-These conditional uncertainties use the assigned 0.50 divisions.
+Starting with the Hartman calibration, we obtain a linear regression and define x from equation~\ref{eq:hartman} as folows:
+\begin{align*}
+  x &= \frac{1}{\lambda - \lambda_{0}} \\
+  y &= mx + b
+\end{align*}
 
-Compare the residual standard deviation
-\(s_{y|x}=\sqrt{\sum_i r_i^2/(N-p)}\), where \(r_i=y_i-(mx_i+b)\),
-with the recorded reading uncertainty \cite{linear,error}. With independently
-assigned reading uncertainties, check
-\(\chi^2_\nu=\sum_i (r_i/u_{y,i})^2/(N-p)\);
-\(p=2\) for the specified fixed-\(\lambda_0\) fit.
-The fit gives \(\chi^2_\nu=1.19\) for eight degrees of freedom
-(\(p\text{-value}=0.30\)), \(R^2=0.9759\), and \(s_{y|x}=0.546\,\divs\).
-The overall residual scatter is consistent with the assigned uncertainty.
-The largest residual is \(-1.11\,\divs\) for the 447.1 nm He line.
-\todo{Interpret the residual pattern. Discuss possible line-centering
-effects or model limitations, retaining the assigned uncertainty.}
+Plotting the vernier scale readings, $y$, against the above defined x for both Hydrogen and Helium, we obtain the following plot:
 
 \begin{figure}[htbp]
   \centering
@@ -168,59 +129,91 @@ effects or model limitations, retaining the assigned uncertainty.}
     {\fbox{\parbox{0.76\linewidth}{\centering
       \vspace{0.8cm}Matplotlib calibration plot and residual panel\vspace{0.8cm}}}}
   \caption{Hartmann calibration for the He and H lines in
-  Table~\ref{tab:calibration}, with residuals below the fit. Reference
-  wavelength uncertainties are negligible. Vertical error bars are the
-  assigned 0.50 scale divisions. The uncertainty in \(\lambda_0\)
-  is shared across the horizontal coordinates and is propagated by refitting,
-  rather than treating it as independent horizontal noise.}
-  \label{fig:calibration}
+  Table~\ref{tab:calibration}, with residuals. Reference
+  wavelength uncertainties are negligible. Vertical error bars are 0.50 scale divisions.
+  The uncertainty in \(\lambda_0\) is applied on the horizontal coordinates and is
+  propagated according to section~\ref{subsec:wavelength_uncertainty}.}
+\label{fig:calibration}
 \end{figure}
 
-\subsection{Wavelength uncertainty}
-Set \(d=y-b\). For a new reading independent of the calibration data and
-fixed \(\lambda_0\), first-order propagation gives
+Then determining the line of best fit, we can get the following relationship from Figure~\ref{fig:calibration}:
 \begin{equation}
-  u_\lambda^2=
-  \left(\frac{m}{d^2}\right)^2u_y^2+
-  \mathbf g^{\mathsf T}C_{mb}\mathbf g,\qquad
-  \mathbf g=\begin{pmatrix}1/d\\m/d^2\end{pmatrix}.
+  y = (1858 \pm 95)x + (2.53 \pm 0.49)
+\label{eq:calibrated}
+\end{equation}
+
+Given that the reduced chi square value is 1.191 with 8 degrees of freedom, we can say that this is a good fit for the data
+and that it accurately reflects the relationship. Thus, with equation~\ref{eq:calibrated}, we can rearrrange it to find wavelengths
+of spectra, given only the vernier scale readings with the following equation:
+
+\begin{equation}
+  \lambda=\lambda_0+m/(y-b)
+  \label{eq:vernier_to_wavelength}
+\end{equation}
+
+\subsection{Wavelength uncertainty}
+\label{subsec:wavelength_uncertainty}
+We convert a vernier reading \(y\) to a wavelength using
+Eq.~\eqref{eq:vernier_to_wavelength}. For a new reading independent of the
+calibration data, we add three contributions in quadrature:
+\begin{equation}
+  u_\lambda^2 =
+  \underbrace{\left(\frac{m}{(y-b)^2}u_y\right)^2}_{\text{vernier reading}}
+  + \underbrace{u_{\text{fit}}^2}_{\text{slope and intercept}}
+  + \underbrace{u_{\text{offset}}^2}_{\text{instrument constant}}.
   \label{eq:prop}
 \end{equation}
-Here \(C_{mb}\) is the slope--intercept covariance conditional on the central
-\(\lambda_0\). Treating the stated 2 nm as a standard uncertainty, refit at
-\(286\pm2\,\nm\) and propagate its effect on both fit parameters and the
-wavelength offset. With \(m'=dm/d\lambda_0\) and \(b'=db/d\lambda_0\) from the
-refits, add \(h^2u_{\lambda_0}^2\) to Eq.~\eqref{eq:prop}, where
-\(h=1+m'/d+mb'/d^2\). Two converted wavelengths share calibration covariance
-\(\mathbf g_i^{\mathsf T}C_{mb}\mathbf g_j+h_i h_j u_{\lambda_0}^2\)
+The fit contribution accounts for how the slope and intercept vary together
+when \(\lambda_0\) is fixed at \(286\,\nm\). To estimate the offset
+contribution, we treat \(2\,\nm\) as one standard uncertainty and refit at
+\(284\,\nm\) and \(288\,\nm\). This captures both the direct shift in
+wavelength and the effect of changing the slope and intercept. The fit and
+offset uncertainties are shared across lines measured with the same
+calibration, so they must be accounted for when comparing wavelengths
 \cite{prop}.
-\todo{Identify the dominant terms and likely systematic effects: slit width,
-crosshair placement, faint or blended lines, and deviations from the Hartmann
-model. Explain how repeated sodium readings enter the uncertainty budget.}
+
+Low contrast between the crosshair and the background made it difficult to
+center the crosshair on the spectral lines and was likely a major source
+of reading uncertainty. Some hydrogen and helium lines were also fainter
+than expected, making their centers harder to locate and potentially
+reducing the accuracy of the calibration. We used the narrowest
+slit that still kept the lines visible. This helped resolve closely spaced
+lines, including doublets and triplets, while keeping them bright enough
+to align the crosshair.
+
+For the sodium doublet, we averaged the two vernier readings for each line
+before converting to wavelength. If the crosshair placement errors are
+independent between trials, averaging reduces the reading uncertainty for
+each line from \(0.50\,\divs\) to \(0.50/\sqrt{2}\,\divs\), or about
+\(0.35\,\divs\).
 
 \subsection{Unknown discharge tube}
 Table~\ref{tab:unknown} gives the calibrated wavelengths for tube No.~11.
-The uncertainties include the independent reading term and the shared
-calibration terms described in Eq.~\eqref{eq:prop} and the paragraph following it.
-All central wavelengths fall within the 410.2--667.8 nm calibration range.
+The wavelength uncertainties include the reading and calibration contributions
+described in Section~\ref{subsec:wavelength_uncertainty}. All central
+wavelengths fall within the 410.2--667.8~nm calibration range.
+
 Table~\ref{tab:gas-comparison} compares the unknown with krypton, mercury,
 xenon, and neon using the reference lines in Appendix~2 of the handout
 \cite{lab}. Neon has a sequence of closely spaced orange lines at
 609.6, 607.4, and 603.0~nm corresponding to the observed 610.2, 607.4, and
 603.0~nm lines. Its yellow line at 588.2~nm is close to the observed
 587.6~nm line. Mercury also has close numerical matches in the orange
-region, so those wavelengths alone do not identify the gas. Xenon matches
-several of the blue and violet observations. Krypton's nearest tabulated
-lines for the green, blue, and violet observations fall outside their
-one-standard-uncertainty intervals; the handout lists no krypton lines
-between 556 and 450~nm. The wavelength
-uncertainties admit several candidate assignments, and Appendix~2 omits
-many neon lines below 540~nm, so its short-wavelength comparisons are
-limited by the reference list.
+region, so those wavelengths alone do not identify the gas.
+
+Xenon matches several of the blue and violet observations. Krypton's
+nearest tabulated lines for the green, blue, and violet observations
+fall outside their one-standard-uncertainty intervals. Appendix~2 lists
+no krypton lines between 450 and 556~nm.
+
+The comparison with neon at shorter wavelengths is limited by the provided Appendix~2\cite{lab}:
+ChemReference lists additional neon emission lines below 540~nm
+\cite{chemreference-neon} which further supports Neon.
 
 \begin{table}[!htbp]
 \centering
 \small
+\setlength{\belowcaptionskip}{6pt}
 \caption{Observed and reference wavelengths in nm, ordered from red toward
 violet. On each observation row, each gas column shows its nearest line in
 Appendix~2. An asterisk marks a reference outside the observation's
@@ -283,33 +276,67 @@ handout~\cite{lab}\cite{discharge-colour}.
 Right: our photograph of unknown discharge tube No.~11.}\label{fig:unknown-discharge}
 \end{figure}
 
-The photograph in Fig.~\ref{fig:unknown-discharge} shows a strong red-orange
+In addition, the photograph in Fig.~\ref{fig:unknown-discharge} shows a strong red-orange
 glow, matching the neon example more closely than the bluish-white krypton,
 blue-violet xenon, or cyan mercury examples. The photo supports the line
 comparison qualitatively: the eye and camera combine light from many lines,
 and exposure can affect the apparent colour. The red-orange glow together
 with the cluster of measured orange and yellow lines makes neon the most
 likely identification for tube No.~11.
-\FloatBarrier
 
 \subsection{Hydrogen Rydberg constant}
-\todo{Assign \(n=3,4,5,6\) to the H lines in order from red to violet.
-Tabulate each calibrated wavelength and \(R_{{\rm H},n}=1/(\lambda_{{\rm
-vac},n}q_n)\), then give one combined result with uncertainty. State the
-combination method and how shared uncertainties were handled.}
-Because these H readings also enter the specified calibration, they
-are not an independent check of it. The independent-reading assumption in
-Eq.~\eqref{eq:prop} does not apply to these in-fit points. For the combined
-result, one option is to propagate the complete pipeline: perturb each raw
-calibration reading once per trial, draw one common \(\lambda_0\) per trial,
-refit, and use the same perturbed H readings for the wavelength conversion.
-\todo{Keep wavelength conventions consistent; if the references are in air,
-account for the air-to-vacuum conversion or justify neglecting it at your
-precision. Flag the \(n=6\) inverse estimate: its reading of 18.00 divisions
-is above the fitted reference endpoint of 17.49 divisions.}
+We used Eq.~\eqref{eq:vernier_to_wavelength} to convert the four hydrogen
+readings to wavelengths. From red to violet, the lines correspond to
+transitions from \(n=3,4,5,6\) to \(n=2\). Rearranging the Balmer formula
+(Eq.~\eqref{eq:balmer}) gives \(R_{{\rm H},n}=1/(\lambda_n q_n)\), with
+\(\lambda_n\) expressed in cm. The air-to-vacuum correction is about
+0.03\% in this wavelength range and thus was neglected due to its minimal impact.
+
+\begin{table}[htbp]
+\centering
+\setlength{\belowcaptionskip}{6pt}
+\caption{Rydberg constants calculated from the calibrated hydrogen lines.
+Uncertainties are one standard uncertainty. Percentage errors are absolute
+relative differences from \(109\,737.3\,\invcm\), the handout value of
+\(13.605693\,\ev\) converted using \(R_{\rm H}=R_{\rm EH}/(hc)\) \cite{lab}.}
+\label{tab:hydrogen-rydberg}
+\begin{tabular}{crrr}
+\toprule
+Upper level \(n\) & Calibrated wavelength (\nm) &
+\(R_{{\rm H},n}\) (\(10^3\,\invcm\)) & Error (\%) \\
+\midrule
+3 & 650.2 & \(110.7\pm5.2\) & 0.91 \\
+4 & 478.7 & \(111.4\pm2.2\) & 1.52 \\
+5 & 428.7 & \(111.1\pm1.3\) & 1.22 \\
+6 & 406.1 & \(110.81\pm0.79\) & 0.98 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The \(n=6\) reading of \(18.00\,\divs\) is above the fitted calibration
+endpoint of \(17.49\,\divs\), so its wavelength was extrapolated. We took
+the average of the four estimates. To propagate uncertainty, we
+varied each calibration reading and the common \(\lambda_0\), then
+recalculated the fit and the mean. When a hydrogen reading was varied, we
+used the same varied value in both the fit and the wavelength conversion.
+Then with how much the mean changed, we were able to estimate the effect of each input's
+uncertainty. We then combined those effects in quadrature, accounting for
+the shared calibration across the four estimates. This gives
+\[
+  R_{\rm H}=(111.0\pm1.4)\times10^3\,\invcm.
+\]
+
+Using \(R_{\rm EH}=hcR_{\rm H}\) and
+\(hc=1.23984\times10^{-4}\,\ev\,\mathrm{cm}\), we obtain
+\[
+  R_{\rm EH}=(13.76\pm0.17)\,\ev.
+\]
+This is \(0.16\,\ev\) (1.2\%) above the expected  value of
+\(13.605693\,\ev\)~\cite{lab}.
 
 \subsection{Sodium doublet}
-Use the mean reading for each component and invert Eq.~\eqref{eq:hartmann}.
+Convert the mean reading for each component using
+Eq.~\eqref{eq:vernier_to_wavelength}.
 After ordering the wavelengths, \(\lambda_{\rm short}<\lambda_{\rm long}\),
 compute
 \begin{equation}
@@ -320,14 +347,7 @@ compute
  \label{eq:doublet}
 \end{equation}
 where the reciprocals use numerical wavelengths in nm (vacuum for the energy
-conversion). \todo{Report all three separations with uncertainties, carrying
-the common calibration covariance through the difference. Discuss whether
-the worksheet's direct uncertainty reflects the repeatability of the pair or
-a common reading offset. For the mean of two independent readings, divide
-the independent uncertainty by \(\sqrt{2}\). Compare with 588.9950 and
-589.5924 nm from the
-handout (0.5974 nm apart). Relate visual separation to resolving capability
-and compare with the accuracy of the measured separation.}
+conversion).
 
 \section{Discussion and Conclusion}
 \todo{Summarize the calibration, unknown gas, \(R_{\rm H}\), \(E_{\rm H}\),
@@ -389,5 +409,7 @@ Formulae}.
 \url{https://physics.nist.gov/PhysRefData/ASD/lines_form.html}.
 \bibitem{discharge-colour} Wikipedia contributors, \emph{Gas-discharge lamp},
 ``Color,'' \url{https://en.wikipedia.org/wiki/Gas-discharge_lamp#Color}.
+\bibitem{chemreference-neon} ChemReference, \emph{Neon Emission Spectrum},
+\url{https://chemreference.com/properties/emission-spectrum/neon}.
 \end{thebibliography}
 \end{document}

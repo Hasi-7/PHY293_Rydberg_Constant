@@ -12,10 +12,13 @@
 \newcommand{\ev}{\ensuremath{\mathrm{eV}}}
 
 \title{Rydberg Constant and Emission Spectra of Gases}
-\author{Muhammad Hasnain Heryani and Supreeth Govindaraju}
+\author{Muhammad Hasnain Heryani \\ \small 100xxx
+        \and 
+        Supreeth Govindaraju \\ \small 1011xxx}
 \date{Nov 11, 2026}
 
 \begin{document}
+
 \maketitle
 
 \begin{abstract}
@@ -28,57 +31,84 @@ The overall goal of this lab is to study the emission lines of various gases in 
 with both the empirical Rydberg formula and Bohr's atomic model.
 
 It has been known around the turn of the 20th century that gases excited in discharge tubes emit discrete
-frequencies of light which can be seen trhough a spectrometer.
-Johannes Rydberg observed that the wavelengths followed the following dependance for hydrogen:
+frequencies of light which can be seen through a spectrometer.
+Johannes Rydberg observed that the wavelengths followed this dependence for hydrogen:
 
 \begin{equation}
-    \frac{1}{\lambda} = R_H \left( \frac{1}{m^2} - \frac{1}{n^2} \right)
+    \frac{1}{\lambda} = R_H \left( \frac{1}{n^2} - \frac{1}{m^2} \right)
     \label{eq:rydberg}
 \end{equation}
 
 Where $m$ and $n$ are integers. The Balmer series corresponds to those wavelengths visible to the eye where $n=2$.
 
 These empirical formulae and the reasoning behind why  $m$ and $n$ were integers where given theoretical justification by 
-Niels Bohr's atomic model which confined the electron of hydrogen-like atoms (with atomic number $Z$) to discrete energy levels $E_n = -\frac{Z}{n^2}R_{EH}$.
+Niels Bohr's atomic model which confined the electron of hydrogen-like atoms (with atomic number $Z$) to discrete energy levels $E_n = -\frac{Z^2}{n^2}R_{EH}$.
 Crucially, transitions between an excited state ($m$) to a less energetic state ($n$) are accompanied with the emission of a photon, that is, light
 of a discrete wavelength: ($\lambda$):
 
 \begin{equation}
-  E_{photon} = E_m - E_n \implies \frac{hc}{\lambda} = R_{EH}Z\left( \frac{1}{m^2} - \frac{1}{n^2} \right)
+  E_{photon} = E_m - E_n \implies \frac{hc}{\lambda} = R_{EH}Z^2\left( \frac{1}{n^2} - \frac{1}{m^2} \right)
   \label{eq:Bohr}
 \end{equation}
 
 Not only does this introduce quantum physics as explanation for the discrete emission spectra but it can also be rearranged to recover
-the Rydberg formula and the Balmer series by taking $Z=1$ for Hydrogen, rearranging the constants and equating $R_{EH} = \frac{R_H}{hc}$.
+the Rydberg formula by taking $Z=1$ for Hydrogen and equating $R_H = \frac{R_{EH}}{hc}$.
 
 \subsection{Objectives}
 Using this theory this report aims to accomplish the four following:
 \begin{itemize}
-  \item Calibrate a spectrometer using the Hartman dispersion relation:
+  \item Calibrate a spectrometer using the Hartman dispersion relation (Section \ref{sec:Hartman}):
   \begin{equation}
-    y = m\frac{1}{\lambda - \lambda_0} + b
+    y = m(\lambda - \lambda_0)^{-1} + b
     \label{eq:hartman}
   \end{equation}
-  \item Identify an unknown gas from it's spectrum and our calibration
-  \item Experimentally calculate $R_H$ and $R_{EH}$ using the spectrum of Hydrogen and explain their significance
-  \item Evaluate our calibration using literature values for the yellow sodium doubley 
+  \item Identify an unknown gas from it's spectrum and our calibration (Section \ref{sec:Unknown})
+  \item Experimentally calculate $R_H$ and $R_{EH}$ using the spectrum of Hydrogen and explain their significance (Section \ref{sec:Rydberg})
+  \item Evaluate our calibration using literature values for the yellow sodium doublet (Section \ref{sec:Doublet})
 
 \end{itemize}
 
-For the visible Balmer transitions from upper level \(n\) to level 2,
-\begin{equation}
-  q_n=\frac14-\frac{1}{n^2}, \qquad
-  \frac{1}{\lambda_{\rm vac}}=R_{\rm H}q_n,\qquad
-  E_{\rm H}=hcR_{\rm H}.
-  \label{eq:balmer}
-\end{equation}
-Here \(R_{\rm H}\) is the hydrogen wavenumber constant and \(E_{\rm H}\)
-is its energy equivalent. Use the same length units for \(R_{\rm H}\) and \(hc\).
+\section{Experimental Setup and Procedures}
+\subsection{Materials}
 
-\section{Experimental Setup and Procedure}
+ \begin{figure}[h!]
+ \centering
+  \includegraphics[width=0.6\textwidth]{figures/combined.jpg}
+ \caption{Spectrometer with its slit flush with the opening of the sodium lamp for focusing. The calibrated constant $\lambda_0$ on the instrument reads $286.0\pm2.0 nm$.}
+ \end{figure}
+
+ \begin{itemize}
+  \item Spectrometer with vernier scale
+  \begin{itemize}
+    \label{fig:focus}
+    \item Uncertainty taken to be $\pm0.50 div$ (unitless scale divisions), the maximum possible variation away from the pointer on the vernier .
+  \end{itemize} 
+  \item Discharge tubes and power supply
+  \begin{itemize}
+    \item Helium Gas (Tube N.14)
+    \item Hydrogen Gas (Tube N.03)
+    \item Unknown Gas (Tube N.11)
+  \end{itemize}
+  \item Sodium lamp
+ \end{itemize}
+
+ \subsection{Methods}
+ \begin{itemize}
+  \item The spectrometer slit was placed flush against the sodium lamp (see Figure \ref{fig:focus}) so that the 
+  main focus and slit width could be adjusted until each line in the bright yellow sodium doublet resolved clearly
+  \item The crosshair was kept in an "X" shape so as to make the center more visible against fainter lines
+  \item The main focus clamp was locked after first resolving the doublet so that all subsequent observations were made
+  with the same focus
+  \item It was found to be helpful to rotate the entire spectrometer a small amount anti-clockwise while keeping its slit flush with
+  the Gas Discharge tubes for measurements deep in the violet as it let in more light at those extreme angles, making the crosshair
+  easier to spot
+  \item The full details of the Hartman Calibration Method and how linear regression was used to find the parameters $m$ and $b$
+  are in Section \ref{sec:Hartman}.
+ \end{itemize}
 
 \section{Data}
-
+Below is the raw data collected from the helium and hydrogen discharge tubes as well as the yellow sodium doublet. The raw
+quantitative and qualitative (observed color) data for the unknown gas is provided in the Appendix (see Table \ref{tab:unknown})
 \begin{table}[htbp]
 \centering
 \caption{Helium and hydrogen calibration observations. The uncertainty of each measurement is \(u_y=0.50\,\divs\)}
@@ -114,20 +144,21 @@ Trial & Left \(y\) (\divs) & Right \(y\) (\divs)\\
 
 \section{Analysis}
 \subsection{Hartmann calibration and fit quality}
-Starting with the Hartman calibration, we obtain a linear regression and define x from equation~\ref{eq:hartman} as folows:
+\label{sec:Hartman}
+Starting with the Hartman calibration, we obtain a linear regression and define x from equation~\ref{eq:hartman} as follows:
 \begin{align*}
   x &= \frac{1}{\lambda - \lambda_{0}} \\
   y &= mx + b
 \end{align*}
 
-Plotting the vernier scale readings, $y$, against the above defined x for both Hydrogen and Helium, we obtain the following plot:
+Plotting the scale readings, $y$, against the above defined x for both Hydrogen and Helium, we obtain the following plot:
 
-\begin{figure}[htbp]
+\begin{figure}[htbp!]
   \centering
   \IfFileExists{figures/calibration.png}
     {\includegraphics[width=0.86\linewidth]{figures/calibration.png}}
     {\fbox{\parbox{0.76\linewidth}{\centering
-      \vspace{0.8cm}Matplotlib calibration plot and residual panel\vspace{0.8cm}}}}
+      \vspace{0.8cm}Matplotlib calibration plot and residuals\vspace{0.8cm}}}}
   \caption{Hartmann calibration for the He and H lines in
   Table~\ref{tab:calibration}, with residuals. Reference
   wavelength uncertainties are negligible. Vertical error bars are 0.50 scale divisions.
@@ -136,7 +167,7 @@ Plotting the vernier scale readings, $y$, against the above defined x for both H
 \label{fig:calibration}
 \end{figure}
 
-Then determining the line of best fit, we can get the following relationship from Figure~\ref{fig:calibration}:
+Then determining the line of best fit, we get the following relationship from Figure~\ref{fig:calibration}:
 \begin{equation}
   y = (1858 \pm 95)x + (2.53 \pm 0.49)
 \label{eq:calibrated}
@@ -151,7 +182,7 @@ of spectra, given only the vernier scale readings with the following equation:
   \label{eq:vernier_to_wavelength}
 \end{equation}
 
-\subsection{Wavelength uncertainty}
+\subsubsection{Wavelength uncertainty}
 \label{subsec:wavelength_uncertainty}
 We convert a vernier reading \(y\) to a wavelength using
 Eq.~\eqref{eq:vernier_to_wavelength}. For a new reading independent of the
@@ -188,6 +219,7 @@ each line from \(0.50\,\divs\) to \(0.50/\sqrt{2}\,\divs\), or about
 \(0.35\,\divs\).
 
 \subsection{Unknown discharge tube}
+\label{sec:Unknown}
 Table~\ref{tab:unknown} gives the calibrated wavelengths for tube No.~11.
 The wavelength uncertainties include the reading and calibration contributions
 described in Section~\ref{subsec:wavelength_uncertainty}. All central
@@ -206,9 +238,9 @@ nearest tabulated lines for the green, blue, and violet observations
 fall outside their one-standard-uncertainty intervals. Appendix~2 lists
 no krypton lines between 450 and 556~nm.
 
-The comparison with neon at shorter wavelengths is limited by the provided Appendix~2\cite{lab}:
+The comparison with neon at shorter wavelengths is limited by the provided Appendix~2 \cite{lab}:
 ChemReference lists additional neon emission lines below 540~nm
-\cite{chemreference-neon} which further supports Neon.
+which further supports Neon \cite{chemreference-neon} .
 
 \begin{table}[!htbp]
 \centering
@@ -285,25 +317,24 @@ with the cluster of measured orange and yellow lines makes neon the most
 likely identification for tube No.~11.
 
 \subsection{Hydrogen Rydberg constant}
+\label{sec:Rydberg}
 We used Eq.~\eqref{eq:vernier_to_wavelength} to convert the four hydrogen
 readings to wavelengths. From red to violet, the lines correspond to
-transitions from \(n=3,4,5,6\) to \(n=2\). Rearranging the Balmer formula
-(Eq.~\eqref{eq:balmer}) gives \(R_{{\rm H},n}=1/(\lambda_n q_n)\), with
-\(\lambda_n\) expressed in cm. The air-to-vacuum correction is about
-0.03\% in this wavelength range and thus was neglected due to its minimal impact.
-
+transitions from \(m=3,4,5,6\) to \(n=2\). Rearranging the Rydberg formula for the Balmer series
+(Eq.~\eqref{eq:rydberg}) gives \(R_{{\rm H},m}=\left(\lambda_m \left( \frac{1}{2^2} - \frac{1}{m^2}\right) \right)^{-1}\), with
+\(\lambda_m\) expressed in cm. 
 \begin{table}[htbp]
 \centering
 \setlength{\belowcaptionskip}{6pt}
 \caption{Rydberg constants calculated from the calibrated hydrogen lines.
 Uncertainties are one standard uncertainty. Percentage errors are absolute
 relative differences from \(109\,737.3\,\invcm\), the handout value of
-\(13.605693\,\ev\) converted using \(R_{\rm H}=R_{\rm EH}/(hc)\) \cite{lab}.}
+\(13.605693\,\ev\) converted using \(R_{\rm H}=\frac{R_{\rm EH}}{hc}\) \cite{lab}.}
 \label{tab:hydrogen-rydberg}
 \begin{tabular}{crrr}
 \toprule
 Upper level \(n\) & Calibrated wavelength (\nm) &
-\(R_{{\rm H},n}\) (\(10^3\,\invcm\)) & Error (\%) \\
+\(R_{{\rm H},m}\) (\(10^3\,\invcm\)) & Error (\%) \\
 \midrule
 3 & 650.2 & \(110.7\pm5.2\) & 0.91 \\
 4 & 478.7 & \(111.4\pm2.2\) & 1.52 \\
@@ -313,7 +344,7 @@ Upper level \(n\) & Calibrated wavelength (\nm) &
 \end{tabular}
 \end{table}
 
-The \(n=6\) reading of \(18.00\,\divs\) is above the fitted calibration
+The \(m=6\) reading of \(18.00\,\divs\) is above the fitted calibration
 endpoint of \(17.49\,\divs\), so its wavelength was extrapolated. We took
 the average of the four estimates. To propagate uncertainty, we
 varied each calibration reading and the common \(\lambda_0\), then
@@ -334,33 +365,128 @@ Using \(R_{\rm EH}=hcR_{\rm H}\) and
 This is \(0.16\,\ev\) (1.2\%) above the expected  value of
 \(13.605693\,\ev\)~\cite{lab}.
 
+The relation between $R_{EH}$ and the ionization energy
+of hydrogen follows from the Bohr energy levels,
+$E_n=-\frac{Z^2}{n^2}R_{EH}$. For hydrogen ($Z=1$), the
+ground-state energy is $E_1=-R_{EH}$, while
+$E_n\rightarrow0$ as $n\rightarrow\infty$.
+Thus, the energy required to ionize the ground-state
+electron is $R_{EH}$ in this model.
+However, the handout value of $13.605693\,\ev$
+assumes an infinitely massive nucleus. NIST gives
+the actual ionization energy as $13.59844\,\ev$
+\cite{nist-h-ionization}, primarily reflecting the
+finite proton and non-negligible electron masses. This discrepancy is negligible
+still with our experimental uncertainty of
+$0.17\,\ev$.
+
 \subsection{Sodium doublet}
-Convert the mean reading for each component using
-Eq.~\eqref{eq:vernier_to_wavelength}.
-After ordering the wavelengths, \(\lambda_{\rm short}<\lambda_{\rm long}\),
-compute
+\label{sec:Doublet}
+The two vernier readings for each line in sodium
+yellow doublet were averaged, yielding $\bar y_{\rm left}=8.760\,\divs$ and
+$\bar y_{\rm right}=8.815\,\divs$. As mentioned in the tail end of Section~\ref{subsec:wavelength_uncertainty} the standard uncertainty of either mean is
+$u_{\bar y}=0.50/\sqrt{2}=0.354\,\divs$. These were converted to
+wavelengths using Eq.~\eqref{eq:vernier_to_wavelength}, with the wavelength
+uncertainties calculated, again, as described in
+Section~\ref{subsec:wavelength_uncertainty}. Since wavelength decreases
+with increasing scale reading, the leftmost line corresponds to $\lambda_{\rm long}$ and vice versa.
+
+The wavelength, wavenumber, and equivalent energy separation were found using:
 \begin{equation}
  \Delta\lambda=\lambda_{\rm long}-\lambda_{\rm short},\qquad
  \Delta\tilde\nu=10^7
  \left(\frac{1}{\lambda_{\rm short}}-\frac{1}{\lambda_{\rm long}}\right)
- \ \invcm,\qquad \Delta E=hc\,\Delta\tilde\nu ,
+ \,\invcm,\qquad
+ \Delta E=hc\,\Delta\tilde\nu,
  \label{eq:doublet}
 \end{equation}
-where the reciprocals use numerical wavelengths in nm (vacuum for the energy
-conversion).
+where the wavelengths are in nanometres. The literature wavelengths for both lines in the doublet are taken from the lab
+handout~\cite{lab}.
+
+\begin{table}[htbp]
+\centering
+\caption{Measured sodium doublet wavelengths and separations compared with
+literature values.}
+\label{tab:sodium-doublet}
+\begin{tabular}{lcc}
+\toprule
+Quantity & Experimental & Literature \\
+\midrule
+$\lambda_{\rm long}$ (\nm) & $584.2\pm19.9$ & 589.5924 \\
+$\lambda_{\rm short}$ (\nm) & $581.6\pm19.5$ & 588.9950 \\
+\midrule
+$\Delta\lambda$ (\nm) & $2.6\pm27.9$ & 0.5974 \\
+$\Delta\tilde\nu$ (\invcm) & $77\pm820$ & 17.20 \\
+$\Delta E$ (\ev) & $0.010\pm0.102$ & 0.002133 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Where the uncertanties for the wavelength, wavenumber and energy differences were found as follows:
+\begin{equation}
+ u_{\Delta\lambda}
+ =\sqrt{u_{\lambda_{\rm long}}^2+u_{\lambda_{\rm short}}^2}
+ =\sqrt{19.9^2+19.5^2}\,\nm
+ \approx27.9\,\nm.
+ \label{eq:doublet-uncertainty}
+\end{equation}
+
+\begin{equation}
+ u_{\Delta\tilde\nu}
+ =10^7\sqrt{
+ \frac{u_{\lambda_{\rm short}}^2}{\lambda_{\rm short}^4}
+ +\frac{u_{\lambda_{\rm long}}^2}{\lambda_{\rm long}^4}}
+ \approx820\,\invcm,
+ \qquad
+ u_{\Delta E}=hc\,u_{\Delta\tilde\nu}\approx0.102\,\ev.
+\end{equation}
+
+Therefore the measured separation was $(2.6\pm27.9)\,\nm$, a percent error of ~$335\%$ off the
+literature separation of $0.5974\,\nm$, though it is well within
+the propagated uncertainty and so, by extension, consistent with it. Overall this result and in particular the large uncertanties
+involved indicate a great lack of precision in our measurements though the lines qualitatively appeared to be well resolved.
+
 
 \section{Discussion and Conclusion}
-\todo{Summarize the calibration, unknown gas, \(R_{\rm H}\), \(E_{\rm H}\),
-and sodium results. Compare \(E_{\rm H}\) with the handout value
-(13.605693 eV) and with atomic hydrogen's ionization energy; explain the
-ground-state-to-continuum limit and distinguish \(R_{\rm H}\) from the
-infinite-nuclear-mass constant. Give signed or percent deviations and
-compare discrepancies with uncertainties. Distinguish precision (uncertainty)
-from accuracy (deviation from a reference). Discuss calibration limitations,
-the dominant systematic or random effects, and realistic improvements.}
+In conclusion this experiment and our findings use the Hartman Relation method to calibrate a spectrometer
+in order to identify the unknown gas in Tube N.11 as most likely being Neon, to ascribe physical meaning to $R_{EH}$ as being
+the ionization energy of hydrogen and quantify the sodium yellow doublet split.
+
+The calibration parameters were found to be $m=1858\pm95$, $b=2.53\pm0.49$ with both the reduced chi squared and residuals of the linear fit
+indicating accuracy of the relation.
+$R_H$ and $R_{EH}$ were found to be $R_{\rm H}=(111.0\pm1.4)\times10^3\,\invcm$ and $R_{\rm EH}=(13.76\pm0.17)\,\ev$ respectively, both
+within one uncertainty of the literature values and therefore accurate. The low percentage errors such as 1.2\% for $R_{EH}$ also
+speak to this accuracy.
+By contrast the measured separation in the sodium doublet ($2.6\pm27.9nm$) was found to have a percent error of $335\%$
+despite being consistent with the literature value due to the large uncertanties. This result is quite inaccurate and imprecise.
+
+This provides indication for one step which could be taken in the future that is to gather far more trials for each data pointer
+so that uncertanties may be reduced across the board and results such as the sodium doublet may be more meaningful. Having different
+experimenters make their own measurements for different trials would also help to average out their individual biases and psychological effects
+of making strenuous measurements in hard to see conditions. 
+
+
+A principal source of random uncertainty was the subjective
+alignment of the crosshair with the apparent centre of each
+spectral line. This was particularly difficult for faint
+lines and those closely surrounded by other lines, where
+low contrast made their centres harder to distinguish.
+Small variations in crosshair position could therefore
+produce fluctuations in the vernier readings, particularly
+affecting the calculated sodium doublet separation.
+
+Potential systematic errors include consistent
+observer dependent biases in locating line centres,
+and deviations from the assumed Hartmann dispersion
+relation. Taking independent measurements with different observers
+and checking the calibration against additional known
+spectral lines could help identify such biases
+
+On the whole, doing this experiment effectively requires a careful balancing of keeping the slit closed to get a sharp image without losing so
+much light that it becomes impossible to find the desired lines.
 
 \appendix
-\section{Unknown gas data and worked calculations}
+\section{Unknown gas data}
 \begin{table}[htbp]
 \centering
 \caption{Recorded lines and calibrated wavelengths for unknown tube No.~11.
@@ -392,10 +518,6 @@ one standard uncertainty and include contributions shared across the lines.}
 \end{tabular}
 \end{table}
 
-\todo{Include one worked wavelength conversion with its uncertainty, one
-Balmer example, and one sodium difference calculation. Reference the
-Matplotlib script and spreadsheet cells for reproducibility.}
-
 \begin{thebibliography}{9}
 \bibitem{lab} University of Toronto, \emph{Rydberg constant and emission
 spectra of gases}, PHY293 laboratory handout, rev.\ October 2017.
@@ -411,5 +533,10 @@ Formulae}.
 ``Color,'' \url{https://en.wikipedia.org/wiki/Gas-discharge_lamp#Color}.
 \bibitem{chemreference-neon} ChemReference, \emph{Neon Emission Spectrum},
 \url{https://chemreference.com/properties/emission-spectrum/neon}.
+\bibitem{nist-h-ionization}
+National Institute of Standards and Technology,
+\emph{Hydrogen, atomic},
+NIST Chemistry WebBook, SRD 69,
+\url{https://webbook.nist.gov/cgi/cbook.cgi?ID=C12385136&Mask=20}.
 \end{thebibliography}
 \end{document}

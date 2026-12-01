@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,booktabs,graphicx}
+\usepackage{float}
 \usepackage{parskip}
 \usepackage{placeins}
 \usepackage[hidelinks]{hyperref}
@@ -12,7 +13,7 @@
 \newcommand{\ev}{\ensuremath{\mathrm{eV}}}
 
 \title{Rydberg Constant and Emission Spectra of Gases}
-\author{Muhammad Hasnain Heryani \\ \small 100xxx
+\author{Muhammad Hasnain Heryani \\ \small 1011884695
         \and 
         Supreeth Govindaraju \\ \small 1011977611}
 \date{Nov 11, 2026}
@@ -323,12 +324,31 @@ readings to wavelengths. From red to violet, the lines correspond to
 transitions from \(m=3,4,5,6\) to \(n=2\). Rearranging the Rydberg formula for the Balmer series
 (Eq.~\eqref{eq:rydberg}) gives \(R_{{\rm H},m}=\left(\lambda_m \left( \frac{1}{2^2} - \frac{1}{m^2}\right) \right)^{-1}\), with
 \(\lambda_m\) expressed in cm. 
-\begin{table}[htbp]
+
+The \(m=6\) reading of \(18.00\,\divs\) is above the fitted calibration
+endpoint of \(17.49\,\divs\), so its wavelength was extrapolated. We used
+the mean of the four estimates as our result. To find its uncertainty, we
+shifted one vernier reading at a time by its uncertainty of
+\(0.50\,\divs\) in either direction, refit the calibration, and recalculated
+all four estimates. A hydrogen reading is used twice: First it
+helps determine the calibration curve and is then converted to a wavelength
+using that curve. For example, when we shifted the red hydrogen line's
+reading, we used the shifted reading in both steps. The change in the curve
+could affect all four estimates, even though only one reading was shifted.
+We separately refit at \(\lambda_0=284\,\nm\) and \(288\,\nm\) as well, using each
+value for all four wavelength conversions.
+We used the resulting changes in the mean to estimate each input's
+contribution, then combined those contributions in quadrature. This gives
+\[
+  R_{\rm H}=(111.0\pm1.4)\times10^3\,\invcm.
+\]
+
+\begin{table}[H]
 \centering
 \setlength{\belowcaptionskip}{6pt}
 \caption{Rydberg constants calculated from the calibrated hydrogen lines.
 Uncertainties are one standard uncertainty. Percentage errors are absolute
-relative differences from \(109\,737.3\,\invcm\), the handout value of
+relative differences from \(109\,737.3\,\invcm\), the provided value of
 \(13.605693\,\ev\) converted using \(R_{\rm H}=\frac{R_{\rm EH}}{hc}\) \cite{lab}.}
 \label{tab:hydrogen-rydberg}
 \begin{tabular}{crrr}
@@ -343,19 +363,6 @@ Upper level \(n\) & Calibrated wavelength (\nm) &
 \bottomrule
 \end{tabular}
 \end{table}
-
-The \(m=6\) reading of \(18.00\,\divs\) is above the fitted calibration
-endpoint of \(17.49\,\divs\), so its wavelength was extrapolated. We took
-the average of the four estimates. To propagate uncertainty, we
-varied each calibration reading and the common \(\lambda_0\), then
-recalculated the fit and the mean. When a hydrogen reading was varied, we
-used the same varied value in both the fit and the wavelength conversion.
-Then with how much the mean changed, we were able to estimate the effect of each input's
-uncertainty. We then combined those effects in quadrature, accounting for
-the shared calibration across the four estimates. This gives
-\[
-  R_{\rm H}=(111.0\pm1.4)\times10^3\,\invcm.
-\]
 
 Using \(R_{\rm EH}=hcR_{\rm H}\) and
 \(hc=1.23984\times10^{-4}\,\ev\,\mathrm{cm}\), we obtain
